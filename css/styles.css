@@ -1,0 +1,191 @@
+body {
+  background: #f3f4f1;
+  color: #252a26;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  max-width: 1040px;
+}
+
+.site-header {
+  background: #29352d;
+  border-bottom: 4px solid #496951;
+}
+
+.site-header .navbar {
+  gap: .25rem 1rem;
+  padding: .65rem .75rem;
+}
+
+.navbar-brand,
+.site-header .nav-link {
+  color: #fff;
+}
+
+.navbar-brand {
+  font-weight: bold;
+}
+
+.site-header a:hover,
+.site-header a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.site-header .nav-link {
+  padding: .4rem .65rem;
+}
+
+.skip-link:focus {
+  display: inline-block;
+  padding: .5rem 1rem;
+}
+
+main section {
+  padding: 1.8rem 0;
+  scroll-margin-top: 1rem;
+}
+
+main section + section {
+  border-top: 1px solid #cdd4ce;
+}
+
+.intro {
+  padding-top: 2.4rem;
+  padding-bottom: 2rem;
+}
+
+h1,
+h2 {
+  font-weight: bold;
+}
+
+.intro p,
+.section-note {
+  max-width: 60ch;
+  color: #475349;
+}
+
+a {
+  color: #245f3c;
+}
+
+.card {
+  --bs-card-border-color: #cbd3cb;
+  --bs-card-border-radius: 5px;
+}
+
+.btn-primary {
+  --bs-btn-bg: #2e6643;
+  --bs-btn-border-color: #2e6643;
+  --bs-btn-hover-bg: #245137;
+  --bs-btn-hover-border-color: #245137;
+  --bs-btn-active-bg: #1c432d;
+  --bs-btn-active-border-color: #1c432d;
+  --bs-btn-disabled-bg: #41664b;
+  --bs-btn-disabled-border-color: #41664b;
+}
+
+.form-select:focus,
+.form-control:focus {
+  border-color: #2e6643;
+  box-shadow: 0 0 0 .2rem #2e664330;
+}
+
+/* The hidden attribute switches between the form and the active workout. */
+[hidden] {
+  display: none !important;
+}
+
+.workout-preview {
+  padding: .75rem;
+  background: #eef3ee;
+  border-left: 3px solid #75947b;
+}
+
+.workout-preview p {
+  margin-bottom: .25rem;
+}
+
+.workout-preview p:last-child {
+  margin-bottom: 0;
+}
+
+.workout-preview .difficulty {
+  font-weight: bold;
+}
+
+.score-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .45rem 0;
+  border-bottom: 1px solid #dbe0da;
+}
+
+.score-list dd {
+  margin: 0;
+}
+
+.challenge-goal,
+.stat strong {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #28583b;
+}
+
+.stat {
+  text-align: center;
+  height: 100%;
+}
+
+.table-responsive table {
+  min-width: 420px;
+}
+
+.table td {
+  overflow-wrap: anywhere;
+}
+
+.table .completed { color: #22613c; }
+.table .failed { color: #872e2b; }
+.empty, .hint { color: #4b554d; }
+.hint { margin: .35rem 0 .75rem; }
+
+.message.show {
+  margin-top: .65rem;
+  padding: .65rem .8rem;
+  border-left: 3px solid;
+}
+
+.message.success { background: #e5f2e8; color: #245432; }
+.message.error { background: #fcebe8; color: #7c2c27; }
+
+details + details {
+  border-top: 1px solid #dbe0da;
+  margin-top: .65rem;
+  padding-top: .65rem;
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+details p {
+  margin: .5rem 0 0;
+}
+
+.site-footer {
+  margin-top: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid #cdd4ce;
+}
+
+@media (max-width: 575px) {
+  .site-header .nav-link {
+    padding-left: .35rem;
+    padding-right: .35rem;
+  }
+}
