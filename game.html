@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game | Workout Wager</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="navbar-brand" href="index.html">Workout Wager</a>
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="game.html" aria-current="page">Game</a></li>
+        <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+        <li class="nav-item"><a class="nav-link" href="guide.html">Workout Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="groups.html">Group Bets</a></li>
+        <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" id="main-content" tabindex="-1">
+    <section id="gamePage" aria-labelledby="game-title">
+      <h1 id="game-title">Game</h1>
+      <p class="section-note">Wagers use game points only. Points have no cash value.</p>
+
+      <div class="row g-3 align-items-start">
+        <div class="col-md-8">
+          <div class="card card-body" id="betSetup">
+            <h2 class="h5">Pick a workout</h2>
+            <form id="wagerForm" novalidate>
+              <label class="form-label" for="workoutSelect">Workout</label>
+              <select id="workoutSelect" class="form-select mb-3">
+                <option>Loading workouts</option>
+              </select>
+              <div class="workout-preview mb-3" id="workoutPreview"></div>
+              <label class="form-label" for="wagerAmount">Points to wager</label>
+              <input id="wagerAmount" class="form-control mb-3" type="number" min="1" step="1" value="10">
+              <button class="btn btn-primary" id="placeWagerButton" type="submit" disabled>Start workout</button>
+            </form>
+          </div>
+
+          <div class="card card-body" id="activeChallenge" hidden>
+            <h2 class="h5" id="challengeName" tabindex="-1"></h2>
+            <p id="challengeGroup" class="small fw-bold" hidden></p>
+            <p class="challenge-goal" id="challengeGoal"></p>
+            <p id="challengePayout"></p>
+            <p>Choose a goal you can do comfortably. Stop if you feel pain or dizziness.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-primary" id="completeButton" type="button">I finished</button>
+              <button class="btn btn-outline-secondary" id="failButton" type="button">I stopped</button>
+            </div>
+          </div>
+          <div class="message" id="gameMessage" role="status"></div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card card-body">
+            <h2 class="h5">Score</h2>
+            <dl class="score-list">
+              <div><dt>Points</dt><dd id="headerBalance">100</dd></div>
+              <div><dt>Workouts finished</dt><dd id="headerCompleted">0</dd></div>
+              <div><dt>Current streak</dt><dd id="headerStreak">0</dd></div>
+            </dl>
+            <p class="small mb-0">A streak counts workouts you finish in a row.</p>
+          </div>
+        </div>
+      </div>
+      <p class="mt-3 mb-0"><a href="progress.html">View workout history</a></p>
+      <noscript><p class="mt-3">Turn on JavaScript in your browser to play.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <span>Workout Wager</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

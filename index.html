@@ -6,31 +6,34 @@
   <title>Workout Wager</title>
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="js/script.js" defer></script>
 </head>
 <body>
-  <a class="visually-hidden-focusable skip-link" href="#home">Skip to content</a>
+  <a class="visually-hidden-focusable skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header" id="top">
     <nav class="navbar container" aria-label="Main navigation">
-      <a class="navbar-brand" href="#home">Workout Wager</a>
+      <a class="navbar-brand" href="index.html">Workout Wager</a>
       <ul class="nav">
-        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#gamePage">Game</a></li>
-        <li class="nav-item"><a class="nav-link" href="#trackerPage">Progress</a></li>
-        <li class="nav-item"><a class="nav-link" href="#guide">Workout Guide</a></li>
-        <li class="nav-item"><a class="nav-link" href="#adminPage">Admin</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="game.html">Game</a></li>
+        <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+        <li class="nav-item"><a class="nav-link" href="guide.html">Workout Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="groups.html">Group Bets</a></li>
+        <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
       </ul>
     </nav>
   </header>
 
-  <main class="container">
+  <main class="container" id="main-content" tabindex="-1">
     <section id="home" class="intro" aria-labelledby="home-title">
       <div class="row g-3 align-items-center">
         <div class="col-md-7">
           <h1 id="home-title">Workout Wager</h1>
           <p>Turn a break between classes into a workout. Pick a goal, wager some points, and track what you finish over time.</p>
-          <a class="btn btn-primary" href="#gamePage">Pick a workout</a>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" href="game.html">Pick a workout</a>
+            <a class="btn btn-outline-secondary" href="groups.html">Plan a group bet</a>
+          </div>
         </div>
         <div class="col-md-5">
           <div class="card card-body">
@@ -45,178 +48,21 @@
       </div>
     </section>
 
-    <section id="gamePage" aria-labelledby="game-title">
-      <h2 id="game-title">Game</h2>
-      <p class="section-note">Wagers use game points only. Points have no cash value.</p>
-
-      <div class="row g-3 align-items-start">
-        <div class="col-md-8">
-          <div class="card card-body" id="betSetup">
-            <h3 class="h5">Pick a workout</h3>
-            <form id="wagerForm" novalidate>
-              <label class="form-label" for="workoutSelect">Workout</label>
-              <select id="workoutSelect" class="form-select mb-3">
-                <option>Loading workouts</option>
-              </select>
-              <div class="workout-preview mb-3" id="workoutPreview"></div>
-              <label class="form-label" for="wagerAmount">Points to wager</label>
-              <input id="wagerAmount" class="form-control mb-3" type="number" min="1" step="1" value="10">
-              <button class="btn btn-primary" id="placeWagerButton" type="submit" disabled>Start workout</button>
-            </form>
-          </div>
-
-          <div class="card card-body" id="activeChallenge" hidden>
-            <h3 class="h5" id="challengeName" tabindex="-1"></h3>
-            <p class="challenge-goal" id="challengeGoal"></p>
-            <p id="challengePayout"></p>
-            <p>Choose a goal you can do comfortably. Stop if you feel pain or dizziness.</p>
-            <div class="d-flex flex-wrap gap-2">
-              <button class="btn btn-primary" id="completeButton" type="button">I finished</button>
-              <button class="btn btn-outline-secondary" id="failButton" type="button">I stopped</button>
-            </div>
-          </div>
-          <div class="message" id="gameMessage" role="status"></div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="card card-body">
-            <h3 class="h5">Score</h3>
-            <dl class="score-list">
-              <div><dt>Points</dt><dd id="headerBalance">100</dd></div>
-              <div><dt>Workouts finished</dt><dd id="headerCompleted">0</dd></div>
-              <div><dt>Current streak</dt><dd id="headerStreak">0</dd></div>
-            </dl>
-            <p class="small mb-0">A streak counts workouts you finish in a row.</p>
-          </div>
-        </div>
-      </div>
-      <noscript><p class="mt-3">Turn on JavaScript in your browser to use the game, tracker, and admin tools.</p></noscript>
-    </section>
-
-    <section id="trackerPage" aria-labelledby="progress-title">
-      <h2 id="progress-title">Progress</h2>
-      <p class="section-note">You’ll see all your attempts below. Only finished workouts count toward your totals.</p>
-      <div class="row g-3 mb-3">
-        <div class="col-sm-4"><div class="card card-body stat"><strong id="trackerCompleted">0</strong>Workouts finished</div></div>
-        <div class="col-sm-4"><div class="card card-body stat"><strong id="trackerReps">0</strong>Total reps</div></div>
-        <div class="col-sm-4"><div class="card card-body stat"><strong id="trackerMinutes">0</strong>Active minutes</div></div>
-      </div>
-      <div class="card card-body">
-        <h3 class="h5" id="history-title">Workout history</h3>
-        <div class="table-responsive" id="historyTable" role="region" aria-labelledby="history-title" tabindex="0" hidden>
-          <table class="table mb-0">
-            <thead><tr><th scope="col">Date</th><th scope="col">Workout</th><th scope="col">Goal</th><th scope="col">Result</th><th scope="col">Points</th></tr></thead>
-            <tbody id="historyBody"></tbody>
-          </table>
-        </div>
-        <p class="empty mb-0" id="emptyHistory">No attempts yet. <a href="#gamePage">Try a workout.</a></p>
-      </div>
-    </section>
-
-    <section id="guide" aria-labelledby="guide-title">
-      <h2 id="guide-title">Workout guide</h2>
-      <p class="section-note">Pick a challenge that fits the time and space you have.</p>
-      <div class="row g-3 mb-3">
-        <div class="col-md-4">
-          <article class="card card-body h-100">
-            <h3 class="h5">Between classes</h3>
-            <p class="mb-0">Try Walk or Jog when you have time for a lap around campus. Walking counts toward the goal.</p>
-          </article>
-        </div>
-        <div class="col-md-4">
-          <article class="card card-body h-100">
-            <h3 class="h5">At home</h3>
-            <p class="mb-0">Try push-ups or bodyweight squats if you want a goal you can count by reps. Clear some floor space first.</p>
-          </article>
-        </div>
-        <div class="col-md-4">
-          <article class="card card-body h-100">
-            <h3 class="h5">When you’re starting out</h3>
-            <p class="mb-0">Try an Easy workout or ask your group to add a shorter goal in Admin. A smaller goal still counts.</p>
-          </article>
-        </div>
-      </div>
-      <div class="card card-body">
-        <details>
-          <summary>How many points can I win?</summary>
-          <p>On a 10-point wager, you get back 15 points on Easy, 20 on Medium, or 25 on Hard. These totals include your original 10 points. Other wagers are rounded to the nearest point.</p>
-        </details>
-        <details>
-          <summary>Does the site count my reps or time me?</summary>
-          <p>Count your reps yourself or use a timer on your phone. The game records the goal after you mark the workout finished.</p>
-        </details>
-      </div>
-    </section>
-
-    <section id="adminPage" aria-labelledby="admin-title">
-      <h2 id="admin-title">Admin</h2>
-      <p class="section-note">Add or change workouts in the game. Changes save in this browser.</p>
+    <section aria-label="More ways to use Workout Wager">
       <div class="row g-3">
-        <div class="col-sm-8 col-md-5">
-          <div class="card card-body" id="adminLogin">
-            <h3 class="h5">Log in</h3>
-            <form id="adminLoginForm">
-              <label class="form-label" for="adminPin">PIN</label>
-              <input id="adminPin" class="form-control" type="password" inputmode="numeric" maxlength="4" aria-describedby="pinHint">
-              <p id="pinHint" class="hint">Project PIN: 1234</p>
-              <button class="btn btn-primary" id="loginButton" type="submit">Log in</button>
-            </form>
-            <div class="message" id="loginMessage" role="status"></div>
-          </div>
+        <div class="col-md-6">
+          <article class="card card-body h-100">
+            <h2 class="h5">Work out with classmates</h2>
+            <p>Choose a workout and set a time and place. Send the invite to the classmates you want to meet up with.</p>
+            <p class="mb-0"><a href="groups.html">Open Group Bets</a></p>
+          </article>
         </div>
-      </div>
-
-      <div id="adminPortal" hidden>
-        <div class="row g-3 align-items-start">
-          <div class="col-lg-5">
-            <div class="card card-body">
-              <h3 class="h5" id="formTitle">Add a Workout</h3>
-              <form id="workoutForm" novalidate>
-                <input id="workoutId" type="hidden">
-                <label class="form-label" for="workoutName">Workout name</label>
-                <input id="workoutName" class="form-control mb-3" type="text" maxlength="40" placeholder="Example: Lunges">
-                <div class="row g-2 mb-3">
-                  <div class="col-sm-6">
-                    <label class="form-label" for="workoutType">Goal type</label>
-                    <select id="workoutType" class="form-select">
-                      <option value="reps">Repetitions</option>
-                      <option value="minutes">Minutes</option>
-                    </select>
-                  </div>
-                  <div class="col-sm-6">
-                    <label class="form-label" for="workoutAmount">Goal amount</label>
-                    <input id="workoutAmount" class="form-control" type="number" min="1" max="200" step="1" value="10">
-                  </div>
-                </div>
-                <label class="form-label" for="workoutDifficulty">Difficulty</label>
-                <select id="workoutDifficulty" class="form-select mb-3">
-                  <option>Easy</option><option>Medium</option><option>Hard</option>
-                </select>
-                <div class="d-flex flex-wrap gap-2">
-                  <button class="btn btn-primary" id="saveWorkoutButton" type="submit">Add Workout</button>
-                  <button class="btn btn-outline-secondary" id="cancelEditButton" type="button" hidden>Cancel edit</button>
-                </div>
-              </form>
-              <div class="message" id="adminMessage" role="status"></div>
-            </div>
-          </div>
-          <div class="col-lg-7">
-            <div class="card card-body">
-              <h3 class="h5" id="workouts-title">Manage workouts</h3>
-              <div class="table-responsive" role="region" aria-labelledby="workouts-title" tabindex="0">
-                <table class="table mb-0">
-                  <thead><tr><th scope="col">Workout</th><th scope="col">Goal</th><th scope="col">Difficulty</th><th scope="col">Actions</th></tr></thead>
-                  <tbody id="adminWorkoutBody"></tbody>
-                </table>
-              </div>
-              <p class="empty mb-0" id="emptyWorkouts" hidden>No workouts. Use the form to add one.</p>
-            </div>
-          </div>
-        </div>
-        <div class="d-flex flex-wrap gap-2 mt-3">
-          <button class="btn btn-outline-secondary" id="resetWorkoutsButton" type="button">Restore starter workouts</button>
-          <button class="btn btn-outline-danger" id="resetPlayerButton" type="button">Reset progress</button>
-          <button class="btn btn-outline-secondary" id="logoutButton" type="button">Log out</button>
+        <div class="col-md-6">
+          <article class="card card-body h-100">
+            <h2 class="h5">Check your progress</h2>
+            <p>See your workout history, including the group bets you joined, and check your totals for reps and active minutes.</p>
+            <p class="mb-0"><a href="progress.html">View progress</a></p>
+          </article>
         </div>
       </div>
     </section>

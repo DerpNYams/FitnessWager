@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Workout Wager</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="navbar-brand" href="index.html">Workout Wager</a>
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="game.html">Game</a></li>
+        <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+        <li class="nav-item"><a class="nav-link" href="guide.html">Workout Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="groups.html">Group Bets</a></li>
+        <li class="nav-item"><a class="nav-link" href="admin.html" aria-current="page">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" id="main-content" tabindex="-1">
+    <section id="adminPage" aria-labelledby="admin-title">
+      <h1 id="admin-title">Admin</h1>
+      <p class="section-note">Add or change workouts for solo and group bets. Changes save in this browser.</p>
+      <div class="row g-3">
+        <div class="col-sm-8 col-md-5">
+          <div class="card card-body" id="adminLogin">
+            <h2 class="h5">Log in</h2>
+            <form id="adminLoginForm">
+              <label class="form-label" for="adminPin">PIN</label>
+              <input id="adminPin" class="form-control" type="password" inputmode="numeric" maxlength="4" aria-describedby="pinHint">
+              <p id="pinHint" class="hint">Project PIN: 1234</p>
+              <button class="btn btn-primary" id="loginButton" type="submit">Log in</button>
+            </form>
+            <div class="message" id="loginMessage" role="status"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminPortal" hidden>
+        <div class="row g-3 align-items-start">
+          <div class="col-lg-5">
+            <div class="card card-body">
+              <h2 class="h5" id="formTitle">Add a Workout</h2>
+              <form id="workoutForm" novalidate>
+                <input id="workoutId" type="hidden">
+                <label class="form-label" for="workoutName">Workout name</label>
+                <input id="workoutName" class="form-control mb-3" type="text" maxlength="40" placeholder="Example: Lunges">
+                <div class="row g-2 mb-3">
+                  <div class="col-sm-6">
+                    <label class="form-label" for="workoutType">Goal type</label>
+                    <select id="workoutType" class="form-select">
+                      <option value="reps">Repetitions</option>
+                      <option value="minutes">Minutes</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="workoutAmount">Goal amount</label>
+                    <input id="workoutAmount" class="form-control" type="number" min="1" max="200" step="1" value="10">
+                  </div>
+                </div>
+                <label class="form-label" for="workoutDifficulty">Difficulty</label>
+                <select id="workoutDifficulty" class="form-select mb-3">
+                  <option>Easy</option><option>Medium</option><option>Hard</option>
+                </select>
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-primary" id="saveWorkoutButton" type="submit">Add Workout</button>
+                  <button class="btn btn-outline-secondary" id="cancelEditButton" type="button" hidden>Cancel edit</button>
+                </div>
+              </form>
+              <div class="message" id="adminMessage" role="status"></div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="card card-body">
+              <h2 class="h5" id="workouts-title">Manage workouts</h2>
+              <div class="table-responsive" role="region" aria-labelledby="workouts-title" tabindex="0">
+                <table class="table mb-0">
+                  <thead><tr><th scope="col">Workout</th><th scope="col">Goal</th><th scope="col">Difficulty</th><th scope="col">Actions</th></tr></thead>
+                  <tbody id="adminWorkoutBody"></tbody>
+                </table>
+              </div>
+              <p class="empty mb-0" id="emptyWorkouts" hidden>No workouts. Use the form to add one.</p>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <button class="btn btn-outline-secondary" id="resetWorkoutsButton" type="button">Restore starter workouts</button>
+          <button class="btn btn-outline-danger" id="resetPlayerButton" type="button">Reset progress</button>
+          <button class="btn btn-outline-secondary" id="logoutButton" type="button">Log out</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <span>Workout Wager</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

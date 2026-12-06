@@ -27,37 +27,37 @@ function loadData(key, defaultValue) {
   }
 }
 
-let workouts = loadData("fitWagerWorkouts", copyStarterWorkouts());
-let balance = loadData("fitWagerBalance", 100);
-let history = loadData("fitWagerHistory", []);
-let activeBet = loadData("fitWagerActiveBet", null);
+const stateKey = "fitWagerState";
+const savedState = loadData(stateKey, null);
 
-// Fix the data if browser storage was changed or damaged.
-if (!Array.isArray(workouts)) workouts = copyStarterWorkouts();
-if (!Number.isFinite(balance) || balance < 0) balance = 100;
-if (!Array.isArray(history)) history = [];
-if (
-  activeBet !== null &&
-  (
-    !activeBet.workout ||
-    typeof activeBet.workout.name !== "string" ||
-    !Number.isFinite(activeBet.wager) ||
-    !Number.isFinite(activeBet.payout)
-  )
-) {
-  activeBet = null;
+let workouts, balance, history, activeBet;
+
+// Read the four older keys once so existing workouts and scores still load.
+applyState(savedState || {
+  workouts: loadData("fitWagerWorkouts", copyStarterWorkouts()),
+  balance: loadData("fitWagerBalance", 100),
+  history: loadData("fitWagerHistory", []),
+  activeBet: loadData("fitWagerActiveBet", null)
+});
+
+function applyState(state) {
+  workouts = Array.isArray(state.workouts) ? state.workouts : copyStarterWorkouts();
+  balance = Number.isFinite(state.balance) && state.balance >= 0 ? state.balance : 100;
+  history = Array.isArray(state.history) ? state.history : [];
+  activeBet = state.activeBet;
+  if (!activeBet || !activeBet.workout || !Number.isFinite(activeBet.wager) ||
+      !Number.isFinite(activeBet.payout)) {
+    activeBet = null;
+  }
 }
 
 function saveData() {
   try {
-    localStorage.setItem("fitWagerWorkouts", JSON.stringify(workouts));
-    localStorage.setItem("fitWagerBalance", JSON.stringify(balance));
-    localStorage.setItem("fitWagerHistory", JSON.stringify(history));
-    localStorage.setItem("fitWagerActiveBet", JSON.stringify(activeBet));
+    localStorage.setItem(stateKey, JSON.stringify({ workouts, balance, history, activeBet }));
+    return true;
   } catch (error) {
-    // The game still runs if a browser blocks localStorage,
-    // but progress will not remain after the page closes.
     console.warn("Progress could not be saved in this browser.");
+    return false;
   }
 }
 
@@ -203,6 +203,9 @@ function renderActiveChallenge() {
   setup.hidden = true;
   challenge.hidden = false;
   document.getElementById("challengeName").textContent = activeBet.workout.name;
+  const groupLabel = document.getElementById("challengeGroup");
+  groupLabel.hidden = !activeBet.group;
+  groupLabel.textContent = activeBet.group ? "Group bet: " + activeBet.group.name : "";
   document.getElementById("challengeGoal").textContent = goalText(activeBet.workout);
   document.getElementById("challengePayout").textContent =
     "Wager: " + activeBet.wager +
@@ -232,17 +235,35 @@ function placeWager(event) {
     return;
   }
 
-  // Remove the wager now. Success returns it with a profit.
+  if (!startWorkout(workout, wager)) return;
+  renderEverything();
+  document.getElementById("challengeName").focus();
+}
+
+// Solo and group bets use the same balance and payout rules.
+function startWorkout(workout, wager, group = null) {
+  if (activeBet || !Number.isSafeInteger(wager) || wager < 1 || wager > balance) {
+    return false;
+  }
+  if (group && history.some(entry => entry.group && entry.group.id === group.id)) {
+    return false;
+  }
+
   balance = balance - wager;
   activeBet = {
     workout: { ...workout },
     wager: wager,
-    payout: calculatePayout(wager, workout.difficulty)
+    payout: calculatePayout(wager, workout.difficulty),
+    group: group
   };
 
-  saveData();
-  renderEverything();
-  document.getElementById("challengeName").focus();
+  // A group bet opens Game, so the wager must survive leaving this page.
+  if (!saveData() && group) {
+    balance = balance + wager;
+    activeBet = null;
+    return false;
+  }
+  return true;
 }
 
 function finishChallenge(didComplete) {
@@ -267,7 +288,8 @@ function finishChallenge(didComplete) {
     amount: activeBet.workout.amount,
     goal: goalText(activeBet.workout),
     result: result,
-    coinChange: coinChange
+    coinChange: coinChange,
+    group: activeBet.group
   });
 
   activeBet = null;
@@ -281,15 +303,17 @@ function finishChallenge(didComplete) {
   workoutSelect.focus();
 }
 
-workoutSelect.addEventListener("change", renderWorkoutPreview);
-wagerInput.addEventListener("input", renderWorkoutPreview);
-document.getElementById("wagerForm").addEventListener("submit", placeWager);
-document.getElementById("completeButton").addEventListener("click", function() {
-  finishChallenge(true);
-});
-document.getElementById("failButton").addEventListener("click", function() {
-  finishChallenge(false);
-});
+if (workoutSelect) {
+  workoutSelect.addEventListener("change", renderWorkoutPreview);
+  wagerInput.addEventListener("input", renderWorkoutPreview);
+  document.getElementById("wagerForm").addEventListener("submit", placeWager);
+  document.getElementById("completeButton").addEventListener("click", function() {
+    finishChallenge(true);
+  });
+  document.getElementById("failButton").addEventListener("click", function() {
+    finishChallenge(false);
+  });
+}
 
 // Progress tracker
 
@@ -318,7 +342,13 @@ function renderTracker() {
     const coinText = entry.coinChange > 0 ? "+" + entry.coinChange : entry.coinChange;
 
     addCell(row, entry.date);
-    addCell(row, entry.workoutName);
+    const workoutCell = addCell(row, entry.workoutName);
+    if (entry.group) {
+      const groupLabel = document.createElement("div");
+      groupLabel.className = "small text-body-secondary";
+      groupLabel.textContent = "Group bet: " + entry.group.name;
+      workoutCell.appendChild(groupLabel);
+    }
     addCell(row, entry.goal);
     addCell(row, entry.result, resultClass);
     addCell(row, coinText);
@@ -467,31 +497,33 @@ function renderAdminWorkouts() {
   });
 }
 
-document.getElementById("adminLoginForm").addEventListener("submit", login);
-document.getElementById("logoutButton").addEventListener("click", logout);
-document.getElementById("workoutForm").addEventListener("submit", saveWorkout);
-document.getElementById("cancelEditButton").addEventListener("click", function() {
-  resetWorkoutForm();
-});
-
-document.getElementById("resetWorkoutsButton").addEventListener("click", function() {
-  if (confirm("Replace the list with the starter workouts?")) {
-    workouts = copyStarterWorkouts();
-    saveData();
+if (document.getElementById("adminLoginForm")) {
+  document.getElementById("adminLoginForm").addEventListener("submit", login);
+  document.getElementById("logoutButton").addEventListener("click", logout);
+  document.getElementById("workoutForm").addEventListener("submit", saveWorkout);
+  document.getElementById("cancelEditButton").addEventListener("click", function() {
     resetWorkoutForm();
-    renderEverything();
-  }
-});
+  });
 
-document.getElementById("resetPlayerButton").addEventListener("click", function() {
-  if (confirm("Reset to 100 points and erase workout history?")) {
-    balance = 100;
-    history = [];
-    activeBet = null;
-    saveData();
-    renderEverything();
-  }
-});
+  document.getElementById("resetWorkoutsButton").addEventListener("click", function() {
+    if (confirm("Replace the list with the starter workouts?")) {
+      workouts = copyStarterWorkouts();
+      saveData();
+      resetWorkoutForm();
+      renderEverything();
+    }
+  });
+
+  document.getElementById("resetPlayerButton").addEventListener("click", function() {
+    if (confirm("Reset to 100 points and erase workout history?")) {
+      balance = 100;
+      history = [];
+      activeBet = null;
+      saveData();
+      renderEverything();
+    }
+  });
+}
 
 // Update the page
 
@@ -502,11 +534,31 @@ function renderHeader() {
 }
 
 function renderEverything() {
-  renderHeader();
-  renderWorkoutChoices();
-  renderActiveChallenge();
-  renderTracker();
-  renderAdminWorkouts();
+  if (workoutSelect) {
+    renderHeader();
+    renderWorkoutChoices();
+    renderActiveChallenge();
+  }
+  if (document.getElementById("historyBody")) renderTracker();
+  if (document.getElementById("adminWorkoutBody")) renderAdminWorkouts();
 }
 
 renderEverything();
+
+// Some browsers keep the old page in memory when you press Back.
+function refreshState() {
+  const latestState = loadData(stateKey, null);
+  if (latestState) {
+    applyState(latestState);
+    renderEverything();
+    window.dispatchEvent(new Event("workoutstatechange"));
+  }
+}
+
+window.addEventListener("pageshow", function(event) {
+  if (event.persisted) refreshState();
+});
+
+window.addEventListener("storage", function(event) {
+  if (event.key === stateKey) refreshState();
+});

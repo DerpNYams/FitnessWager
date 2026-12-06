@@ -2,6 +2,9 @@ body {
   background: #f3f4f1;
   color: #252a26;
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .container {
@@ -35,6 +38,16 @@ body {
 
 .site-header .nav-link {
   padding: .4rem .65rem;
+  border-radius: .25rem;
+}
+
+.site-header .nav-link[aria-current="page"] {
+  background: #465c4b;
+  font-weight: bold;
+}
+
+main {
+  flex: 1;
 }
 
 .skip-link:focus {
