@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress | Workout Wager</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="navbar-brand" href="index.html">Workout Wager</a>
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="game.html">Game</a></li>
+        <li class="nav-item"><a class="nav-link" href="progress.html" aria-current="page">Progress</a></li>
+        <li class="nav-item"><a class="nav-link" href="guide.html">Workout Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="groups.html">Group Bets</a></li>
+        <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" id="main-content" tabindex="-1">
+    <section id="trackerPage" aria-labelledby="progress-title">
+      <h1 id="progress-title">Progress</h1>
+      <p class="section-note">You’ll see all your attempts below. Only finished workouts count toward your totals.</p>
+      <div class="row g-3 mb-3">
+        <div class="col-sm-4"><div class="card card-body stat"><strong id="trackerCompleted">0</strong>Workouts finished</div></div>
+        <div class="col-sm-4"><div class="card card-body stat"><strong id="trackerReps">0</strong>Total reps</div></div>
+        <div class="col-sm-4"><div class="card card-body stat"><strong id="trackerMinutes">0</strong>Active minutes</div></div>
+      </div>
+      <div class="card card-body">
+        <h2 class="h5" id="history-title">Workout history</h2>
+        <div class="table-responsive" id="historyTable" role="region" aria-labelledby="history-title" tabindex="0" hidden>
+          <table class="table mb-0">
+            <thead><tr><th scope="col">Date</th><th scope="col">Workout</th><th scope="col">Goal</th><th scope="col">Result</th><th scope="col">Points</th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+        <p class="empty mb-0" id="emptyHistory">No attempts yet. <a href="game.html">Try a workout.</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <span>Workout Wager</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

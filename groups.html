@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group Bets | Workout Wager</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/groups.js" defer></script>
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top" tabindex="-1">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="navbar-brand" href="index.html">Workout Wager</a>
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="game.html">Game</a></li>
+        <li class="nav-item"><a class="nav-link" href="progress.html">Progress</a></li>
+        <li class="nav-item"><a class="nav-link" href="guide.html">Workout Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="groups.html" aria-current="page">Group Bets</a></li>
+        <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" id="main-content" tabindex="-1">
+    <section aria-labelledby="groups-title">
+      <h1 id="groups-title">Group Bets</h1>
+      <p class="section-note">Pick a workout, plan where to meet, and invite classmates to do it together.</p>
+      <div class="message" id="groupInviteError" role="status"></div>
+
+      <div class="card mb-4" id="groupInviteCard" hidden>
+        <div class="card-body">
+          <h2 class="h4 text-break" id="groupInviteName" tabindex="-1"></h2>
+          <dl class="row mb-3">
+            <dt class="col-sm-3">Meeting spot</dt>
+            <dd class="col-sm-9 text-break" id="groupInvitePlace"></dd>
+            <dt class="col-sm-3">Meetup time</dt>
+            <dd class="col-sm-9" id="groupInviteDate"></dd>
+            <dt class="col-sm-3">Workout</dt>
+            <dd class="col-sm-9 text-break" id="groupInviteWorkout"></dd>
+            <dt class="col-sm-3">Wager per person</dt>
+            <dd class="col-sm-9" id="groupInviteWager"></dd>
+          </dl>
+          <p>Start when your group is ready. Each person uses their own points and logs their own result.</p>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <button id="groupStartButton" class="btn btn-primary" type="button" aria-describedby="groupActionStatus">Start group bet</button>
+            <a id="groupResumeLink" class="btn btn-outline-secondary" href="game.html" hidden>Go to Game</a>
+            <a id="groupProgressLink" class="btn btn-outline-secondary" href="progress.html" hidden>View Progress</a>
+          </div>
+          <div class="message mb-3" id="groupActionStatus" role="status"></div>
+
+          <label class="form-label" for="groupInviteLink">Invite link</label>
+          <div class="d-flex flex-wrap gap-2">
+            <input id="groupInviteLink" class="form-control" type="text" readonly aria-describedby="groupShareHint">
+            <button id="groupCopyButton" class="btn btn-outline-secondary" type="button">Copy invite link</button>
+          </div>
+          <p class="hint small mb-0" id="groupShareHint">Send this link to the classmates you want to invite. Anyone with the link can open it.</p>
+          <div class="message" id="groupCopyStatus" role="status"></div>
+        </div>
+      </div>
+
+      <div class="row g-3 align-items-start">
+        <div class="col-md-7">
+          <div class="card card-body">
+            <h2 class="h4">Plan a meetup</h2>
+            <form id="groupForm">
+              <label class="form-label" for="groupName">Group name</label>
+              <input id="groupName" class="form-control mb-3" type="text" maxlength="40" placeholder="Example: After-class crew" required>
+
+              <label class="form-label" for="groupPlace">Meeting spot</label>
+              <input id="groupPlace" class="form-control mb-3" type="text" maxlength="80" placeholder="Example: Markstein Hall CSUSM" required>
+
+              <label class="form-label" for="groupDate">Date and time</label>
+              <input id="groupDate" class="form-control" type="datetime-local" aria-describedby="groupDateHint" required>
+              <p class="hint small mb-3" id="groupDateHint">Uses your device’s time zone.</p>
+
+              <label class="form-label" for="groupWorkout">Workout</label>
+              <select id="groupWorkout" class="form-select" aria-describedby="groupWorkoutHint" required>
+                <option value="">Choose a workout</option>
+              </select>
+              <p class="hint small mb-3" id="groupWorkoutHint"></p>
+
+              <label class="form-label" for="groupWager">Points each person wagers</label>
+              <input id="groupWager" class="form-control" type="number" min="1" max="100" step="1" value="10" aria-describedby="groupWagerHint" required>
+              <p class="hint small mb-3" id="groupWagerHint">Choose 1 to 100 game points. Points have no cash value.</p>
+
+              <button id="groupCreateButton" class="btn btn-primary" type="submit" disabled>Create invite</button>
+            </form>
+            <div class="message" id="groupCreateStatus" role="status"></div>
+          </div>
+        </div>
+        <div class="col-md-5">
+          <div class="card card-body">
+            <h2 class="h5">How it works</h2>
+            <ol class="mb-0">
+              <li>Create an invite and send it to your workout group.</li>
+              <li>Ask classmates to confirm in your group chat.</li>
+              <li>At the meetup, each person opens the link and starts the bet.</li>
+              <li>Finish the workout and log your result in Game.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <noscript><p class="mt-3">Turn on JavaScript to create or join an invite.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <span>Workout Wager</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
